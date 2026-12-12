@@ -30,6 +30,14 @@ private List<Bill> bills = new ArrayList<>();
 @JoinColumn(name = "Customer_Id", nullable = false)
 private Customer customer;
 
+    public Meter(String Meter_type, String status, Customer customer) {
+        this.Meter_type = Meter_type;
+        this.status = status;
+        this.customer = customer;
+    }
+     
+    
+
 public Customer getCustomer() { return customer; }
 public void setCustomer(Customer customer) { this.customer = customer; }
      

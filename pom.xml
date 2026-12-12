@@ -20,6 +20,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>27</maven.compiler.release>
-        <exec.mainClass>com.mycompany.elictric_projecth.Elictric_projecth</exec.mainClass>
+        <exec.mainClass>Electric_Bill_project.Elictric_projecth</exec.mainClass>
     </properties>
 </project>

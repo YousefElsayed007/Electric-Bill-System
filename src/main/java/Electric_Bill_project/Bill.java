@@ -10,11 +10,11 @@ public class Bill {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer Bill_number;
 
-    @Column(precision = 10, scale = 3, nullable = false)
-    private BigDecimal Unit_Cost;
+    @Column( nullable = false)
+    private double Unit_Cost;
 
     @Column( nullable = false)
-    private BigDecimal EAmount;
+    private double EAmount;
 
     @Column( length = 40, nullable = false)
     private String Provider_Name;
@@ -23,7 +23,7 @@ public class Bill {
     private LocalDate Starting_Period;
 
     @Column(name = "Ending_Period", nullable = false)
-    private LocalDate Ending_Period = LocalDate.now();
+    private LocalDate Ending_Period ;
     
     @ManyToOne
     @JoinColumn(name = "collector_id",nullable = false)
@@ -44,11 +44,25 @@ public class Bill {
     public Meter getMeter() {
         return meter;
     }
+
+    public Bill(double Unit_Cost, double EAmount, String Provider_Name, LocalDate Starting_Period, LocalDate Ending_Period, Collector Collector_Id, Customer customer, Meter meter) {
+        this.Unit_Cost = Unit_Cost;
+        this.EAmount = EAmount;
+        this.Provider_Name = Provider_Name;
+        this.Starting_Period = Starting_Period;
+        this.Ending_Period = Ending_Period;
+        this.Collector_Id = Collector_Id;
+        this.customer = customer;
+        this.meter = meter;
+    }
+
+    
     
 
     
     
-    public Bill() {}            //constractor
+    
+   //constractor
     
 
     public Integer getBill_number() {
@@ -59,23 +73,24 @@ public class Bill {
         this.Bill_number = Bill_number;
     }
 
-    public BigDecimal getUnit_Cost() {
+    public double getUnit_Cost() {
         return Unit_Cost;
     }                                                                   //unit cost
 
-    public void setUnit_Cost(BigDecimal Unit_Cost) {
-        if (Unit_Cost == null || Unit_Cost.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new IllegalArgumentException("Unit cost can't be negative number");
-        }
+    public void setUnit_Cost(double Unit_Cost) {
+    if (Unit_Cost > 0) {
         this.Unit_Cost = Unit_Cost;
+    } else {
+        throw new IllegalArgumentException("Unit cost can't be negative number");
     }
+}
 
-    public BigDecimal getEAmount() {
+    public double getEAmount() {
         return EAmount;
     }                                                                   //Eamount
 
-    public void setEAmount(BigDecimal EAmount) {
-        if (EAmount == null || EAmount.compareTo(BigDecimal.ZERO) <= 0) {
+    public void setEAmount(double EAmount) {
+        if (EAmount < 0) {
             throw new IllegalArgumentException("EAmount can't be negative number");
         }
         this.EAmount = EAmount;

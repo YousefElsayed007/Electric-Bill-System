@@ -13,7 +13,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.ArrayList;
 @Entity
-@Table(name="Reading history")
+@Table(name="Reading_history")
 public class Reading_History {
     
       @Id

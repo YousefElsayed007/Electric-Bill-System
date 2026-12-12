@@ -1,12 +1,120 @@
 package Electric_Bill_project;
 
-/**
- *
- * @author Anaskilled
- */
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
+import java.time.LocalDate; // أو java.sql.Date حسب نوع التاريخ في كلاس Bill
+
 public class Elictric_projecth {
- public static void main (String[] args){
+
+    public static void main(String[] args) {
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("ElectricBillPU");
+        EntityManager em = emf.createEntityManager();
+
+        try {
+            em.getTransaction().begin();
+
+            
+            Customer c1 = new Customer("Youssef", "Hussein", "Zein");
+            em.persist(c1);
+            Customer c2 = new Customer("Youssef", "Elsayed", "fathi");
+            em.persist(c2);
+         
+            
+            Phone_number p1 = new Phone_number("01128330957", c1);
+            em.persist(p1);
+            Phone_number p2 = new Phone_number("01091303267", c2);
+            em.persist(p2);
+            
+ 
+            Place place1 = new Place();
+            place1.setCustomer(c1); 
+            place1.setCity("Cairo");
+            place1.setPostal_Code("146353");
+            place1.setProperty_Type(Place.PropertyType.Residential);
+            place1.setStreet_Name("Elhorreya");
+            em.persist(place1);
+            
+            Place place2 = new Place();
+            place2.setCustomer(c1); 
+            place2.setCity("Giza");
+             place2.setPostal_Code("146356");
+            place2.setProperty_Type(Place.PropertyType.Residential);
+            place2.setStreet_Name("Elmaleka");
+            em.persist(place2);
+            
+             
+
+           
+            Collector col1 = new Collector();
+            col1.setFirst_Name("Ahmed");
+            col1.setLast_Name("Ali");
+            col1.setPhone_Number("01098765432");
+            em.persist(col1);
+            
+            Collector col2 = new Collector();
+            col2.setFirst_Name("Samir");
+            col2.setLast_Name("Fawzy");
+            col2.setPhone_Number("01557667639");
+            em.persist(col2);
+            
+
+            
+           
+            
+            Meter m1 =new Meter("Cody","Working",c1);
+           
+          //  m1.setReadingHistories();
+          em.persist(m1);
+          
+          Meter m2 =new Meter("Cody","Working",c2);
+           
+          //  m1.setReadingHistories(readingHistories);
+          em.persist(m2);
+                
+          
+           Bill b1 = new Bill(2.5,195,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col1,c1,m1);
+          
+          em.persist(b1);
+          
+              Bill b2 = new Bill(2.5,668.25,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col2,c2,m2);
+          em.persist(b2);
+          
+          
+           Reading_History rh1 = new Reading_History();
+            rh1.setPrevious(100L);
+            rh1.setCurrent(178L);
+            rh1.setConsumption();                
+            rh1.setReading_date(java.sql.Date.valueOf("2026-12-01"));
+            rh1.setMeter(m1);
+            em.persist(rh1);
+
+
+            Reading_History rh2 = new Reading_History();
+            rh2.setPrevious(178L);
+            rh2.setCurrent(250L);
+            rh2.setConsumption(); 
+            rh2.setReading_date(java.sql.Date.valueOf("2026-12-01"));
+            rh2.setMeter(m2);
+            em.persist(rh2);
+
+            em.getTransaction().commit();
+            System.out.println("=== ALL 5 ENTITIES SAVED SUCCESSFULLY ===");
+
+           
+            em.clear(); 
+            Customer fetched = em.find(Customer.class, c1.getCustomer_id());
+            
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+            e.printStackTrace();
+        } finally {
+            if (em != null) em.close();
+            if (emf != null) emf.close();
+        }
     }
 }
- 
  
