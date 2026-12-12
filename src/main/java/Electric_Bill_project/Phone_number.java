@@ -7,7 +7,7 @@ import org.hibernate.annotations.OnDeleteAction;
 
 
 @Entity
-@Table(name="Phone number")
+@Table(name="Phone_number")
 @IdClass(PhoneNumberId.class)
 public class Phone_number {
     @Id

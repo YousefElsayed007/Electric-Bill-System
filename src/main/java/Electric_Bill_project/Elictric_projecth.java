@@ -49,13 +49,13 @@ public class Elictric_projecth {
             Collector col1 = new Collector();
             col1.setFirst_Name("Ahmed");
             col1.setLast_Name("Ali");
-            col1.setPhone_Number("01098765432");
+            col1.setPhone_Number("01098765472");
             em.persist(col1);
             
             Collector col2 = new Collector();
             col2.setFirst_Name("Samir");
             col2.setLast_Name("Fawzy");
-            col2.setPhone_Number("01557667639");
+            col2.setPhone_Number("01557667619");
             em.persist(col2);
             
 
@@ -73,30 +73,26 @@ public class Elictric_projecth {
           em.persist(m2);
                 
           
-           Bill b1 = new Bill(2.5,195,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col1,c1,m1);
+           Bill b1 = new Bill(2.5,750,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col1,c1,m1);
           
           em.persist(b1);
           
-              Bill b2 = new Bill(2.5,668.25,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col2,c2,m2);
+              Bill b2 = new Bill(2.5,875,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col2,c2,m2);
           em.persist(b2);
           
           
-           Reading_History rh1 = new Reading_History();
-            rh1.setPrevious(100L);
-            rh1.setCurrent(178L);
-            rh1.setConsumption();                
-            rh1.setReading_date(java.sql.Date.valueOf("2026-12-01"));
-            rh1.setMeter(m1);
-            em.persist(rh1);
+          
 
+Reading_History reading1 = new Reading_History(1500L,1200L,new java.util.Date(),m1);
+reading1.setConsumption();
 
-            Reading_History rh2 = new Reading_History();
-            rh2.setPrevious(178L);
-            rh2.setCurrent(250L);
-            rh2.setConsumption(); 
-            rh2.setReading_date(java.sql.Date.valueOf("2026-12-01"));
-            rh2.setMeter(m2);
-            em.persist(rh2);
+em.persist(reading1);
+
+Reading_History reading2 = new Reading_History(1850L,1500L,new java.util.Date(), m2);
+reading2.setConsumption();
+
+em.persist(reading2);
+
 
             em.getTransaction().commit();
             System.out.println("=== ALL 5 ENTITIES SAVED SUCCESSFULLY ===");

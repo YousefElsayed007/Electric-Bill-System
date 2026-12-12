@@ -33,6 +33,17 @@ private long consumption;
 @JoinColumn(name = "meter_id", nullable = false)
 private Meter meter;
 
+    public Reading_History(long current, long previous, Date reading_date, Meter meter) {
+        this.current = current;
+        this.previous = previous;
+        this.reading_date = reading_date;
+        this.meter = meter;
+    }
+  
+  public Reading_History() {
+}
+  
+
     public void setReading_id(long Reading_id) {
         this.Reading_id = Reading_id;
     }
