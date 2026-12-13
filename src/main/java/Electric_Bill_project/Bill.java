@@ -12,9 +12,13 @@ public class Bill {
 
     @Column( nullable = false)
     private double Unit_Cost;
-
-    @Column( nullable = false)
+    
+     @Column(name="eamount", nullable = false)
     private double EAmount;
+
+
+    @Column(name="total_cost", nullable = false)
+    private double Total_Cost;
 
     @Column( length = 40, nullable = false)
     private String Provider_Name;
@@ -45,15 +49,15 @@ public class Bill {
         return meter;
     }
 
-    public Bill(double Unit_Cost, double EAmount, String Provider_Name, LocalDate Starting_Period, LocalDate Ending_Period, Collector Collector_Id, Customer customer, Meter meter) {
+    public Bill(double Unit_Cost, String Provider_Name, LocalDate Starting_Period, LocalDate Ending_Period, Collector Collector_Id, Customer customer, Meter meter) {
         this.Unit_Cost = Unit_Cost;
-        this.EAmount = EAmount;
         this.Provider_Name = Provider_Name;
         this.Starting_Period = Starting_Period;
         this.Ending_Period = Ending_Period;
         this.Collector_Id = Collector_Id;
         this.customer = customer;
         this.meter = meter;
+        
     }
 
     
@@ -86,16 +90,6 @@ public class Bill {
     }
 }
 
-    public double getEAmount() {
-        return EAmount;
-    }                                                                   //Eamount
-
-    public void setEAmount(double EAmount) {
-        if (EAmount < 0) {
-            throw new IllegalArgumentException("EAmount can't be negative number");
-        }
-        this.EAmount = EAmount;
-    }
 
     public String getProvider_Name() {
         return Provider_Name;
@@ -135,6 +129,29 @@ public class Bill {
 
     public void setCustomer(Customer customer) {
         this.customer = customer;
+    }
+
+    public double getTotal_Cost() {
+        return Total_Cost;
+    }
+
+    public void setTotal_Cost() {
+               this.Total_Cost = Unit_Cost*EAmount;
+        if (Total_Cost < 0) {
+            throw new IllegalArgumentException("Total_Cost can't be negative number");
+        }
+    }
+
+    public double getEAmount() {
+        return EAmount;
+    }
+
+    public void setEAmount(Reading_History rh) {
+         this.EAmount = rh.getConsumption();
+        if (Total_Cost < 0) {
+            throw new IllegalArgumentException("Total_Cost can't be negative number");
+        }
+
     }
 
    

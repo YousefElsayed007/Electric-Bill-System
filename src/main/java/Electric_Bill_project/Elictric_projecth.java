@@ -13,12 +13,19 @@ public class Elictric_projecth {
 
         try {
             em.getTransaction().begin();
+            
+            em.createNativeQuery(
+    "TRUNCATE TABLE reading_history, bill, meter, place, phone_number, collector, customer RESTART IDENTITY CASCADE"
+).executeUpdate();       //for clear table and start from 0;
+            
 
             
             Customer c1 = new Customer("Youssef", "Hussein", "Zein");
             em.persist(c1);
             Customer c2 = new Customer("Youssef", "Elsayed", "fathi");
             em.persist(c2);
+             Customer c3 = new Customer("Yassen", "Mohamed", "Kamal");
+            em.persist(c3);
          
             
             Phone_number p1 = new Phone_number("01128330957", c1);
@@ -71,27 +78,31 @@ public class Elictric_projecth {
            
           //  m1.setReadingHistories(readingHistories);
           em.persist(m2);
-                
+             
+          Reading_History reading1 = new Reading_History(1500L,1200L,new java.util.Date(),m1);
+            reading1.setConsumption();
+
+            em.persist(reading1);
+
+            Reading_History reading2 = new Reading_History(1850L,1500L,new java.util.Date(), m2);
+            reading2.setConsumption();
+
+            em.persist(reading2);
           
-           Bill b1 = new Bill(2.5,750,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col1,c1,m1);
-          
+           Bill b1 = new Bill(2.5,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col1,c1,m1);
+          b1.setEAmount(reading1);
+           b1.setTotal_Cost();
           em.persist(b1);
           
-              Bill b2 = new Bill(2.5,875,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col2,c2,m2);
-          em.persist(b2);
+              Bill b2 = new Bill(2.5,"North cairo",LocalDate.of(2026,11,1),LocalDate.of(2026,12,1),col2,c2,m2);
+           b2.setEAmount(reading2);
+           b2.setTotal_Cost();
+              em.persist(b2);
           
           
           
 
-Reading_History reading1 = new Reading_History(1500L,1200L,new java.util.Date(),m1);
-reading1.setConsumption();
 
-em.persist(reading1);
-
-Reading_History reading2 = new Reading_History(1850L,1500L,new java.util.Date(), m2);
-reading2.setConsumption();
-
-em.persist(reading2);
 
 
             em.getTransaction().commit();
