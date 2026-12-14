@@ -36,17 +36,17 @@ public class Operations {
         em.close();
     }
         }
-    public static void DeleteCollector(long Collector_id){
+    public static void DeleteBill(int Bill_number){
      EntityManager em = emf.createEntityManager();
     EntityTransaction tx = em.getTransaction();
 
     try {
         tx.begin();
 
-        Collector c = em.find(Collector.class, Collector_id);
+        Bill b = em.find(Bill.class, Bill_number);
 
-        if (c != null) {
-            em.remove(c);
+        if (b != null) {
+            em.remove(b);
         }
 
         tx.commit();

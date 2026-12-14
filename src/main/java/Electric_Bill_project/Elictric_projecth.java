@@ -103,7 +103,7 @@ public class Elictric_projecth {
             System.out.println("=== ALL 5 ENTITIES SAVED SUCCESSFULLY ===");
               
             Operations.UpdateCollector(2L, "01003194034");                                    // bonus task
-            Operations.DeleteCollector(1L);
+            Operations.DeleteBill(1);
 
 
 
