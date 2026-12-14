@@ -99,14 +99,16 @@ public class Elictric_projecth {
            b2.setTotal_Cost();
               em.persist(b2);
           
-          
-          
-
-
-
-
-            em.getTransaction().commit();
+              em.getTransaction().commit();
             System.out.println("=== ALL 5 ENTITIES SAVED SUCCESSFULLY ===");
+              
+            Operations.UpdateCollector(2L, "01003194034");                                    // bonus task
+            Operations.DeleteCollector(1L);
+
+
+
+
+            
 
            
             em.clear(); 
